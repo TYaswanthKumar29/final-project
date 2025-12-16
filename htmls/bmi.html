@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator — Balancing Diet and Fitness</title>
+  <link rel="stylesheet" href="../css/bmi.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a href="../htmls/profile.html" class="back-btn">⬅</a>
+    <h1>BMI Calculator</h1>
+    <span class="username">Hi, User</span>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+    <div class="bmi-box">
+      <h2>Check Your BMI</h2>
+
+      <form id="bmiForm">
+        <label>Height (in cm)</label>
+        <input 
+          type="number" 
+          id="height" 
+          placeholder="Enter your height in centimeters" 
+          min="50" max="250"
+          required
+        />
+
+        <label>Weight (in kg)</label>
+        <input 
+          type="number" 
+          id="weight" 
+          placeholder="Enter your weight in kilograms" 
+          min="10" max="250"
+          required
+        />
+
+        <button type="submit">Calculate BMI</button>
+      </form>
+
+      <div class="result">
+        <p id="bmiValue">BMI: —</p>
+        <p id="bmiStatus">Fill height & weight and click "Calculate BMI".</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCRIPT -->
+  <script>
+    const form = document.getElementById("bmiForm");
+    const heightInput = document.getElementById("height");
+    const weightInput = document.getElementById("weight");
+    const bmiValue = document.getElementById("bmiValue");
+    const bmiStatus = document.getElementById("bmiStatus");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const heightCm = parseFloat(heightInput.value);
+      const weightKg = parseFloat(weightInput.value);
+
+      if (isNaN(heightCm) || isNaN(weightKg) || heightCm <= 0 || weightKg <= 0) {
+        bmiValue.textContent = "BMI: —";
+        bmiStatus.textContent = "Please enter valid height and weight.";
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const bmi = weightKg / (heightM * heightM);
+      const bmiRounded = bmi.toFixed(1);
+
+      bmiValue.textContent = "BMI: " + bmiRounded;
+
+      let message = "";
+      if (bmi < 18.5) {
+        message = "You are Underweight. Focus on healthy calorie surplus and nutrients.";
+      } else if (bmi >= 18.5 && bmi < 25) {
+        message = "You are in Normal range. Keep maintaining balanced diet and regular exercise.";
+      } else if (bmi >= 25 && bmi < 30) {
+        message = "You are Overweight. Try controlled diet and more physical activity.";
+      } else {
+        message = "You are in Obese range. Consult a doctor / nutritionist and follow a strict plan.";
+      }
+
+      bmiStatus.textContent = message;
+    });
+  </script>
+
+</body>
+</html>
+

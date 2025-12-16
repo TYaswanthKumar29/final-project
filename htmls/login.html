@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Balancing Diet and Fitness</title>
+  <link rel="stylesheet" href="../css/login.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Left Side -->
+    <div class="left-side">
+      <div class="logo-section">
+        <img src="../images/logo.png" alt="Logo" class="logo" />
+        <h1>Balancing Diet and Fitness</h1>
+        <p>Fuel your body. Strengthen your life.</p>
+      </div>
+      <footer>© 2025 Balancing Diet and Fitness. All Rights Reserved.</footer>
+    </div>
+
+    <!-- Right Side -->
+    <div class="right-side">
+      <div class="login-box">
+        <h2>Login</h2>
+        <form>
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+
+          <label for="password">Password</label>
+          <input type="password" placeholder="Enter your password" pattern="(?=.*[A-Za-z]{4,})(?=(?:.*\d){3,}).{7,}" title="Password must contain at least 4 letters and 3 numbers" required/>
+
+          <button type="submit"class="login-btn" id="loginBtn">Login</button>
+
+          <div class="links">
+            <a href="../htmls/forgotpassword.html">Forgot Password?</a>
+            <span>|</span>
+            <a href="../htmls/createacc.html">Create Account</a>
+            <span>|</span>
+            <a href="../htmls/adminlogin.html">Admin Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+  document.getElementById("loginBtn").addEventListener("click", () => {
+    window.location.href = "dashboard.html";
+  });
+</script>
+
+</body>
+</html>

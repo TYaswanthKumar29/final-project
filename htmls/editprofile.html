@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile — Balancing Diet and Fitness</title>
+  <link rel="stylesheet" href="../css/editprofile.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a href="../htmls/profile.html" class="back-btn">⬅</a>
+    <h1>Edit Profile</h1>
+    <span class="username">Hi, User</span>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+    <div class="profile-form-box">
+      <h2>Edit Your Details</h2>
+
+      <form>
+        <label>Full Name</label>
+        <input 
+          type="text" 
+          placeholder="Enter your full name"
+          value="Abhi Ram"
+          pattern=".{8,}"
+          title="Name must be at least 8 characters long"
+          required
+        />
+
+        <label>Email</label>
+        <input 
+          type="email" 
+          placeholder="Enter your email"
+          value="abhi@example.com"
+          required
+        />
+
+        <label>Gender</label>
+        <select required>
+          <option value="">Select Gender</option>
+          <option value="male" selected>Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label>Date of Birth</label>
+        <input 
+          type="date" 
+          value="2004-05-12"
+          required
+        />
+
+        <label>Height (cm)</label>
+        <input 
+          type="number" 
+          placeholder="Enter your height"
+          value="170"
+          required
+        />
+
+        <label>Weight (kg)</label>
+        <input 
+          type="number" 
+          placeholder="Enter your weight"
+          value="65"
+          required
+        />
+
+        <label>Fitness Goal</label>
+        <input 
+          type="text" 
+          placeholder="e.g., Muscle gain / Weight loss / Maintain"
+          value="Maintain Fitness"
+          required
+        />
+
+        <button type="submit">Save Changes</button>
+      </form>
+
+      <div class="links">
+        <a href="../htmls/profile.html">Cancel & Back to Profile</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

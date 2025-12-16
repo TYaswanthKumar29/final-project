@@ -1,0 +1,99 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f8f8f8;
+}
+
+/* TOP BAR FIX */
+.topbar {
+  position: relative;
+  background: #000;
+  color: #fff;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* centers title */
+}
+
+/* BACK BUTTON */
+.back-btn {
+  position: absolute;
+  left: 20px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 22px;
+}
+
+/* TITLE */
+.header-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* CONTENT */
+.content {
+  padding: 20px;
+  text-align: center;
+}
+
+.week-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 20px;
+}
+
+.day {
+  background: #f2f2f2;
+  padding: 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.day span {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.day:hover {
+  transform: scale(1.05);
+}
+
+/* SUMMARY BOX */
+.summary-box {
+  margin-top: 30px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.progress-bar {
+  background: #ddd;
+  height: 20px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+#progress-fill {
+  height: 100%;
+  background: #4caf50;
+  width: 0%;
+  border-radius: 10px;
+}
+
+#summary-text {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}

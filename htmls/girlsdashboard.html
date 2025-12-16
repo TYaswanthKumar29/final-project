@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Girls Dashboard — Diet & Fitness</title>
+  <link rel="stylesheet" href="../css/girlsdashboard.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../htmls/dashboard.html" class="back-btn">⬅</a>
+  <h1>Girls Diet & Fitness Plan</h1>
+  <span class="username">Hi, User</span>
+</header>
+<a href="../htmls/weeklysummary.html" class="summary-btn">Weekly Summary</a>
+<a href="nutrients_girls.html" class="summary-btn">View Nutrient Intake</a>
+<main class="content">
+  
+  <div class="top-image">
+    <img src="../images/girlz.jpg" alt="Girl Icon">
+  </div>
+
+  <h2>Today's Health Plan</h2>
+
+  <div class="card-grid">
+   
+    <!-- 1: FULL WIDTH DIET PLAN -->
+    <section class="card full">
+      <h3>🍎 Diet Plan</h3>
+
+      <h4>Recommended Diet</h4>
+      <ul>
+        <li><strong>Breakfast:</strong> Milk + Fruits / Upma</li>
+        <li><strong>Snack:</strong> Nuts + Dry Fruits</li>
+        <li><strong>Lunch:</strong> Roti + Dal + Veg Curry</li>
+        <li><strong>Evening:</strong> Sprouts / Smoothie</li>
+        <li><strong>Dinner:</strong> Light Chapati + Vegetables</li>
+      </ul>
+
+      <hr>
+
+      <h4>Enter What You Ate Today</h4>
+
+      <label>Breakfast</label>
+      <select id="bf" class="diet-input">
+        <option value="">Select</option>
+        <option value="protein">Upma / Idli</option>
+        <option value="vitamin">Milk + Fruits</option>
+        <option value="carb">Dosa</option>
+      </select>
+
+      <label>Lunch</label>
+      <select id="lunch" class="diet-input">
+        <option value="">Select</option>
+        <option value="protein">Paneer + Roti</option>
+        <option value="fiber">Veg Curry + Rice</option>
+        <option value="carb">Roti + Curry</option>
+      </select>
+
+      <label>Snacks</label>
+      <select id="snack" class="diet-input">
+        <option value="">Select</option>
+        <option value="vitamin">Fruit Bowl</option>
+        <option value="protein">Sprouts</option>
+      </select>
+
+      <label>Dinner</label>
+      <select id="dinner" class="diet-input">
+        <option value="">Select</option>
+        <option value="fiber">Veg Soup</option>
+        <option value="protein">Paneer + Veggies</option>
+      </select>
+
+      <button class="save-btn" onclick="checkDeficit()">Check Nutrients</button>
+      <p id="diet-result" class="success-msg"></p>
+    </section>
+
+    <!-- 2: FITNESS (SMALL) -->
+    <section class="card small">
+      <h3>🏃‍♀ Fitness Plan</h3>
+      <ul>
+        <li>Warm-up — 10 mins</li>
+        <li>Yoga — 20 mins</li>
+        <li>Squats — 3×15</li>
+        <li>Jogging — 15 mins</li>
+      </ul>
+    </section>
+
+    <!-- 3: WATER TRACKER (SMALL) -->
+    <section class="card small">
+      <h3>💧 Water Tracker</h3>
+      <p>Goal: <strong>2.5 – 3 Liters</strong></p>
+
+      <div class="water-box">
+        <div id="water-progress"></div>
+      </div>
+
+      <button class="save-btn" onclick="addWater()">+1 Glass</button>
+      <p id="water-text"></p>
+    </section>
+
+    <!-- 4: CALORIES -->
+    <section class="card small">
+      <h3>🔥 Daily Calorie Goal</h3>
+      <p>1800 – 2200 calories recommended.</p>
+    </section>
+
+    <!-- 5: BMI -->
+    <section class="card small">
+      <h3>📊 BMI Tracking</h3>
+      <p>Ideal BMI: 18.5 – 24.9</p>
+    </section>
+
+    <!-- 6: SLEEP -->
+    <section class="card small">
+      <h3>😴 Sleep</h3>
+      <p>7 – 9 hours required.</p>
+    </section>
+
+    <!-- 7: MOTIVATION -->
+    <section class="card small motivation">
+      <h3>💪 Motivation</h3>
+      <p id="quote"></p>
+    </section>
+
+  </div>
+</main>
+
+<script>
+/* NUTRIENT DEFICIT CHECKER */
+function checkDeficit() {
+  let nutrients = { protein: false, vitamin: false, fiber: false };
+
+  ["bf","lunch","snack","dinner"].forEach(id => {
+    let v = document.getElementById(id).value;
+    if (v === "protein") nutrients.protein = true;
+    if (v === "vitamin") nutrients.vitamin = true;
+    if (v === "fiber") nutrients.fiber = true;
+  });
+
+  let msg = "";
+  if (!nutrients.protein) msg += "⚠️ Low Protein Intake<br>";
+  if (!nutrients.vitamin) msg += "⚠️ Low Vitamin Intake<br>";
+  if (!nutrients.fiber) msg += "⚠️ Low Fiber Intake<br>";
+
+  if (msg === "") msg = "✔ All nutrients taken properly!";
+
+  document.getElementById("diet-result").innerHTML = msg;
+}
+
+/* WATER TRACKER */
+let water = 0;
+function addWater() {
+  water++;
+  let percent = Math.min((water / 8) * 100, 100);
+  document.getElementById("water-progress").style.width = percent + "%";
+  document.getElementById("water-text").textContent =
+    water + " glasses consumed.";
+}
+
+/* MOTIVATION QUOTES */
+const quotes = [
+  "You are stronger than you think!",
+  "Healthy outside starts from the inside.",
+  "Believe in your glow-up!",
+  "Small habits create big results."
+];
+document.getElementById("quote").textContent =
+  quotes[Math.floor(Math.random() * quotes.length)];
+</script>
+
+</body>
+</html>

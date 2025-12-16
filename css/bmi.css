@@ -1,0 +1,137 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  color: #fff;
+  padding: 15px 25px;
+  min-height: 80px;
+  font-size: 20px;
+}
+
+/* BACK ICON */
+.back-btn {
+  font-size: 35px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  margin-right: 20px;
+  transition: 0.2s ease;
+}
+
+.back-btn:hover {
+  transform: scale(1.15);
+  color: #ddd;
+}
+
+.username {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/* ===== MAIN CONTENT ===== */
+.content {
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* BMI BOX */
+.bmi-box {
+  background: #fff;
+  width: 500px;
+  padding: 40px 45px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+}
+
+.bmi-box h2 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* FORM FIELDS */
+form label {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #222;
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+form input:focus {
+  border-color: #000;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #333;
+}
+
+/* RESULT TEXT */
+.result {
+  margin-top: 20px;
+  text-align: center;
+}
+
+#bmiValue {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+#bmiStatus {
+  font-size: 15px;
+  color: #444;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .bmi-box {
+    width: 100%;
+    padding: 30px 20px;
+  }
+}

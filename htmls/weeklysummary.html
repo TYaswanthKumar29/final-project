@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Summary</title>
+  <link rel="stylesheet" href="../css/weeklysummary.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../htmls/dashboard.html" class="back-btn">⬅</a>
+  <h1>Weekly Summary — Diet & Fitness</h1>
+</header>
+
+<main class="content">
+
+  <h2>Your Weekly Progress</h2>
+
+  <!-- WEEKLY DAYS GRID -->
+  <div class="week-grid">
+
+    <div class="day" onclick="markDay(this)">
+      <span>Mon</span>
+      <p class="status">Tap to Update</p>
+    </div>
+
+    <div class="day" onclick="markDay(this)">
+      <span>Tue</span>
+      <p class="status">Tap to Update</p>
+    </div>
+
+    <div class="day" onclick="markDay(this)">
+      <span>Wed</span>
+      <p class="status">Tap to Update</p>
+    </div>
+
+    <div class="day" onclick="markDay(this)">
+      <span>Thu</span>
+      <p class="status">Tap to Update</p>
+    </div>
+
+    <div class="day" onclick="markDay(this)">
+      <span>Fri</span>
+      <p class="status">Tap to Update</p>
+    </div>
+
+    <div class="day" onclick="markDay(this)">
+      <span>Sat</span>
+      <p class="status">Tap to Update</p>
+    </div>
+
+    <div class="day" onclick="markDay(this)">
+      <span>Sun</span>
+      <p class="status">Tap to Update</p>
+    </div>
+
+  </div>
+
+  <!-- WEEK SUMMARY BOX -->
+  <section class="summary-box">
+    <h3>Weekly Score</h3>
+    <div class="progress-bar">
+      <div id="progress-fill"></div>
+    </div>
+    <p id="summary-text"></p>
+  </section>
+
+</main>
+
+<script>
+/* STATUS CYCLE:
+0 = Tap to Update
+1 = Healthy
+2 = Low Intake
+3 = Missed
+*/
+function markDay(dayBox) {
+  let statusBox = dayBox.querySelector(".status");
+
+  if (statusBox.dataset.state === undefined) statusBox.dataset.state = 0;
+
+  let state = parseInt(statusBox.dataset.state);
+
+  if (state === 0) {
+    statusBox.innerHTML = "✔ Healthy Day";
+    dayBox.style.background = "#d4ffd4";
+  }
+  else if (state === 1) {
+    statusBox.innerHTML = "⚠️ Low Intake";
+    dayBox.style.background = "#fff7cc";
+  }
+  else if (state === 2) {
+    statusBox.innerHTML = "❌ Missed";
+    dayBox.style.background = "#ffd4d4";
+  }
+  else if (state === 3) {
+    statusBox.innerHTML = "Tap to Update";
+    dayBox.style.background = "#f2f2f2";
+    state = -1;
+  }
+
+  state++;
+  statusBox.dataset.state = state;
+
+  updateSummary();
+}
+
+function updateSummary() {
+  let days = document.querySelectorAll(".status");
+  let healthy = 0;
+
+  days.forEach(d => {
+    if (d.innerHTML.includes("✔")) healthy++;
+  });
+
+  let percent = (healthy / 7) * 100;
+
+  document.getElementById("progress-fill").style.width = percent + "%";
+
+  if (percent === 100)
+    document.getElementById("summary-text").innerHTML = "🔥 Excellent! Perfect Week!";
+  else if (percent >= 60)
+    document.getElementById("summary-text").innerHTML = "💪 Good Job! You’re improving.";
+  else if (percent >= 30)
+    document.getElementById("summary-text").innerHTML = "🙂 Not bad, try a little better.";
+  else
+    document.getElementById("summary-text").innerHTML = "⚠️ Need improvement. Stay consistent!";
+}
+</script>
+
+</body>
+</html>

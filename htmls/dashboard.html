@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard — Balancing Diet and Fitness</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="top-left">
+      <span id="menu-icon" class="menu-btn">&#9776;</span>
+    </div>
+
+    <h1>Balancing Diet & Fitness</h1>
+    <span class="username">Hi, User</span>
+  </header>
+
+  <!-- SIDE MENU -->
+  <nav id="side-menu" class="side-menu">
+    <a href="profile.html">Profile</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <h2>Select Your Category</h2>
+
+    <div class="category-container">
+      <a href="boysdashboard.html" class="category-box">
+        <img src="../images/boyz.jpg" alt="Boys Icon">
+        <p>Boys</p>
+      </a>
+
+      <a href="girlsdashboard.html" class="category-box">
+        <img src="../images/girlz.jpg" alt="Girls Icon">
+        <p>Girls</p>
+      </a>
+    </div>
+  </main>
+
+  <!-- MENU TOGGLE SCRIPT -->
+  <script>
+  const menuIcon = document.getElementById("menu-icon");
+  const sideMenu = document.getElementById("side-menu");
+
+  menuIcon.addEventListener("click", () => {
+    sideMenu.classList.toggle("active");
+  });
+</script>
+
+
+</body>
+</html>
